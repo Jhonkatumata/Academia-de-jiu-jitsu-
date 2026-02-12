@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia de Jiu-Jitsu</title>
+    <style>
+        /* CSS: Estilização focada no tema da academia */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #2c3e50; color: white; margin: 0; padding: 20px; }
+        header { background: #c0392b; text-align: center; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        h1 { margin: 0; }
+        
+        .turma { background: white; color: #333; margin: 15px 0; padding: 20px; border-radius: 8px; border-left: 5px solid #c0392b; display: flex; justify-content: space-between; align-items: center; }
+        
+        .info-turma h3 { margin: 0 0 5px 0; color: #c0392b; }
+        .info-turma p { margin: 0; font-size: 0.9em; }
+        
+        button { background: #27ae60; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #219150; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🥋 NOME DA ACADEMIA</h1>
+        <p>Cronograma de Aulas</p>
+    </header>
+
+    <div id="lista-turmas">
+        </div>
+
+    <script>
+        // JavaScript: Dados das Aulas
+        const turmas = [
+            { nome: "Jiu-Jitsu Infantil", horario: "Seg/Qua - 18:00", prof: "Mestre Silva" },
+            { nome: "Jiu-Jitsu Adulto (Iniciante)", horario: "Seg/Qua/Sex - 19:00", prof: "Prof. Souza" },
+            { nome: "Jiu-Jitsu Avançado", horario: "Ter/Qui - 20:00", prof: "Mestre Silva" }
+        ];
+
+        const container = document.getElementById('lista-turmas');
+
+        // Função para carregar as turmas na tela
+        turmas.forEach(turma => {
+            const div = document.createElement('div');
+            div.className = 'turma';
+            div.innerHTML = `
+                <div class="info-turma">
+                    <h3>${turma.nome}</h3>
+                    <p><strong>Horário:</strong> ${turma.horario}</p>
+                    <p><strong>Instrutor:</strong> ${turma.prof}</p>
+                </div>
+                <button onclick="pedirInfo('${turma.nome}')">Info</button>
+            `;
+            container.appendChild(div);
+        });
+
+        // Função para abrir o WhatsApp (Simulação)
+        function pedirInfo(nomeTurma) {
+            const mensagem = `Olá! Tenho interesse na turma de ${nomeTurma}. Pode me passar mais informações sobre os planos?`;
+            const numeroWhatsApp = "5567998063731"; // Substitua pelo número da academia
+            const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
+            
+            // Abre o WhatsApp numa nova aba
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
